@@ -1,4 +1,4 @@
-﻿namespace MyMauiApp;
+﻿namespace MyMauiApp.Views;
 
 public partial class AppShell : Shell
 {

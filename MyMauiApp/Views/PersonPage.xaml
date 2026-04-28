@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Shell.PresentationMode="Modal"
+             x:Class="MyMauiApp.Views.PersonPage">
+            
+            <VerticalStackLayout Padding="30,0"
+            Spacing="25">
+            
+                <Label Text="{Binding Title}"
+                    Grid.Column="0"
+                    Style="{StaticResource Headline}"
+                    SemanticProperties.HeadingLevel="Level1"
+                    HorizontalTextAlignment="Start"
+                    HorizontalOptions="Start" />
+
+                <!-- ideally we would use an inverse converter instead of 2 booleans for this "if statement" -->
+                <StackLayout IsVisible="{Binding ExistingSite}">
+                    <Label Text="Id" />
+                    <Label Text="{Binding SiteId}" />
+                </StackLayout>
+                <StackLayout IsVisible="{Binding NewSite}">
+                    <Label Text="New record (ID assigned on save)" />
+                </StackLayout>
+
+            <Label Text="Name"/>
+            <HorizontalStackLayout>
+                <Entry Text="{Binding Name}" WidthRequest="200"/>
+                <Label Text="(Required)" VerticalTextAlignment="Center" Margin="4,0"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Main Contact"/>
+            <HorizontalStackLayout>
+
+            <Entry Text="{Binding MainContact}" WidthRequest="200" />
+                <Label Text="(Required)" VerticalTextAlignment="Center" Margin="4,0"/>
+            </HorizontalStackLayout>
+
+
+            <StackLayout>
+                <Label Text="{Binding ErrorMessage}"  HeightRequest="50" TextColor="Red"/>
+
+            </StackLayout>
+
+
+
+            <HorizontalStackLayout>
+                <Button Text="Cancel"  Command="{Binding CancelCommand}" TextColor="White" BackgroundColor="#62466b" WidthRequest="100" HorizontalOptions="End"/>
+                <Button Text="Save"  Command="{Binding SubmitCommand}" TextColor="White" IsEnabled="{Binding HasNoError}" BackgroundColor="#22987d" WidthRequest="100" HorizontalOptions="End"/>
+            </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+            
+            
+            
+            
+            
+            
+            </ContentPage>

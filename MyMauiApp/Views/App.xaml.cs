@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-namespace MyMauiApp;
+namespace MyMauiApp.Views;
 
 public partial class App : Application
 {

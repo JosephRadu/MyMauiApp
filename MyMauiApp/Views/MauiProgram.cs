@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace MyMauiApp;
+namespace MyMauiApp.Views;
 
 public static class MauiProgram
 {

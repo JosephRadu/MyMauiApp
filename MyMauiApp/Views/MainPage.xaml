@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyMauiApp.Views.MainPage"
+             xmlns:local="clr-namespace:MyMauiApp.ViewModels"
+             xmlns:controls="clr-namespace:MyMauiApp.Controls">
+
+<CollectionView ItemsSource="{Binding Persons}" SelectionMode="None" >
+            <CollectionView.Header>
+                <VerticalStackLayout
+                    Padding="30,0"
+                    Spacing="25">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="100" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="100" />
+                        <RowDefinition Height="*" />
+                                            <RowDefinition Height="100" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label Text="Joseph Radu"
+                        Grid.Column="0"
+                        Style="{StaticResource Headline}"
+                        SemanticProperties.HeadingLevel="Level1"
+                        HorizontalTextAlignment="Start"
+                        HorizontalOptions="Start" />
+
+
+
+                    <Image Source="dotnet_bot.png"
+                        HeightRequest="100"
+                        Grid.Column="1"
+                        Aspect="AspectFit"
+                        HorizontalOptions="End"
+                        SemanticProperties.Description="dot net bot" />
+
+                    <Label Text="This grid displays the currently configured sites on our platform"
+                        Grid.Row="2"
+                        Grid.ColumnSpan="2"
+                        Style="{StaticResource SubHeadline}" />
+
+                    <Button Text="Add"  Command="{Binding CreateOrEditPersonCommand}" TextColor="White" BackgroundColor="#22987d"  Grid.Row="4" WidthRequest="100" HorizontalOptions="Start"/>
+                    </Grid>
+
+                    <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="100" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                                <Label Text="Id"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    Grid.Column="0" />
+
+                                <Label Text="Name"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    Grid.Column="1" />
+
+                                <Label Text="Main Contact"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    Grid.Column="2" />
+
+                                <Label Text="Actions"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    Grid.Column="3" />                    
+
+                        </Grid>
+                </VerticalStackLayout>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+            <DataTemplate>
+
+            <Grid  Padding="30,0">
+
+                <Grid.RowDefinitions>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                        <Label Text="{Binding Id}"
+                                FontSize="18"
+                                Grid.Column="0" />
+
+                        <Label Text="{Binding Name}"
+                                FontSize="18"
+                                Grid.Column="1" />
+                        <Label Text="{Binding City}"
+                                FontSize="18"
+                                Grid.Column="2" />
+
+                    <HorizontalStackLayout Grid.Column="3">
+                    <Button Text="Edit" TextColor="White"  BackgroundColor="#22987d" Command="{Binding Source={RelativeSource AncestorType={x:Type local:MainPageViewModel}}, Path=CreateOrEditPersonCommand, x:DataType=local:MainPageViewModel}" CommandParameter="{Binding Id}" Grid.Column="3" HorizontalOptions="Start"/>
+                    <Button Text="Delete" TextColor="White" Margin="20,0" BackgroundColor="red" Command="{Binding Source={RelativeSource AncestorType={x:Type local:MainPageViewModel}}, Path=DeletePersonCommand, x:DataType=local:MainPageViewModel}" CommandParameter="{Binding Id}" Grid.Column="3" HorizontalOptions="Start"/>
+                    </HorizontalStackLayout>
+                    </Grid>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Footer>
+                 <Grid BackgroundColor="#22987d" Padding="20,10">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                    <Label Text="Visit my github" FontSize="18" TextColor="White" Grid.Column="0" HorizontalTextAlignment="End"/>
+                    <controls:HyperlinkLabel Grid.Column="1" FontSize="18" Text="here" Margin="2,2" HorizontalTextAlignment="Start" Url="https://github.com/JosephRadu"/>
+                </Grid>
+            </CollectionView.Footer>
+        </CollectionView>
+
+</ContentPage>
+
+
+
+
+
